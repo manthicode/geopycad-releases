@@ -5,7 +5,8 @@
 
 <meta charset="UTF-8">
 <title>GeoPyCAD Benutzerhandbuch</title>
-
+<link rel="icon" href="../icons/geopycad.ico">
+<link rel="icon" type="image/png" href="../icons/geopycad.svg">
 <style>
 
 body{
@@ -23,8 +24,14 @@ padding:12px 20px;
 }
 
 header h1{
-margin:0;
-font-size:22px;
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+header .logo{
+height:100px;
+width:auto;
 }
 
 header span{
@@ -219,10 +226,12 @@ link.style.display="block";
 
 
 <header>
-
-<h1>GeoPyCAD Benutzerhandbuch
-<span>Version 2026.12.a – Stand November 2026</span>
+<h1>
+  <img src="../icons/geopycad.svg" alt="GeoPyCAD" class="logo">
+  GeoPyCAD    Benutzerhandbuch
+  <span> Deutsch – Version 2026.12 – Stand Dezember 2026</span>
 </h1>
+</header>
 
 </header>
 
@@ -240,6 +249,7 @@ link.style.display="block";
 <input id="suche" placeholder="Suche..." onkeyup="sucheKapitel()">
 
 <a href="#start">Start</a>
+<a href="#neu">Neu in dieser Version</a>
 <a href="#oberflaeche">Programmoberfläche</a>
 <a href="#navigation">Tasten und Navigation</a>
 <a href="#projekte">Projekte</a>
@@ -278,6 +288,46 @@ Es wurde von Marc Büchau selbst programmiert und wird stetig erweitert.
 <p>
 Das Programm wird von Marc kostenlos zur Verfügung gestellt.
 </p>
+
+</section>
+
+
+
+<section id="neu">
+
+<h2>Neu in dieser Version</h2>
+
+<ul>
+<li><b>Punktfang R / R+:</b> <b>R</b> fängt nur noch reale Punkte mit Punktnummer. <b>R+</b> fängt zusätzlich
+<i>Linienmitte</i>, <i>Linienschnitt</i> und <i>Lotpunkt</i>; der Fangpunkt wird schon beim Darüberfahren angezeigt,
+mit Kontextbox (<i>Punkt = Mitte / Schnitt / LOT</i>, Länge 2D und Richtung in gon vom letzten Punkt).
+Beim Linienzeichnen gibt es den Lotpunkt nur dort, wo die neue Linie rechtwinklig auf die getroffene Linie trifft,
+und einen schwebenden Schnitt mit der Verlängerung der vorigen Linie. Auch <b>Ortho</b> nutzt den Punktfang.</li>
+<li><b>Linienzugfang</b> (neben Punktfang): <b>L</b> = Linie für Linie, die angehängte Linie, die dem Cursor am nächsten
+liegt, wird hervorgehoben vorgeschlagen (auch Bögen, Kreise und Polylinien); <b>L+</b> = Punkte manuell wählen.
+Ersetzt die Buttons „auto/manuell extrudieren“.</li>
+<li><b>Polylinie:</b> Punkte anklicken, Rechtsklick → <i>Beenden?</i> Ja (speichern) / Nein (ohne Speichern beenden) /
+Abbrechen (weiter wählen).</li>
+<li><b>Kreise und Bögen</b> als eigene Buttons: <b>Radius ändern</b>, <b>Kreis 3P</b> (3 Punkte, dann den ersten erneut),
+<b>Kreis M-R</b> (Mittelpunkt, Radius mit dem Cursor, dann Maßabfrage), <b>Bogen A-E-R</b> (Anfang, Ende, Radiuspunkt).</li>
+<li><b>Parallele</b> auch für Kreise und Bögen: waagerecht versetzt = neuer Radius (gleiche Proportionen),
+in 3D mit <kbd>Strg</kbd> senkrecht = gleicher Radius in anderer Höhe; ein Torbogen wird im Abstand dupliziert.</li>
+<li><b>Linie umkehren</b> (vorher „LA-LE“). Rechtsklick in <i>Linienpunkt ändern</i>, <i>Ortho</i> und <i>Linie umkehren</i>
+beendet nur den aktuellen Vorgang, das Werkzeug bleibt aktiv.</li>
+<li><b>Schraffuren:</b> Bögen und Kreise als Kanten (über den Linienzugfang); die Rundung wird mit kurzen Sehnen
+(höchstens 1 mm Abweichung) nachgebildet. Rechtsklick beim Zeichnen → <i>Setzen?</i> Ja / Nein / Abbrechen.
+<b>Umring ändern:</b> Schraffur wählen, Rechtsklick-Menü <i>+ / − / Beenden</i> = Knickpunkte einfügen oder entfernen.
+Beim Ändern/Löschen wird die Schraffur unter dem Cursor dunkelblau hervorgehoben.</li>
+<li><b>Katalog – Schraffurart:</b> Richtung bezogen auf die <i>Grafik</i> oder die <i>längste Kante</i> (+ eigener Winkel),
+Linienlänge in % (z. B. Böschung 100 % / 50 %), Häkchen <b>2 Linien</b> für eine zweite Linienart mit eigener Richtung und Länge.
+Die Linienbreite kommt aus der Linienart.</li>
+<li><b>Katalog – Objektart:</b> neue Einstellung <b>Textart</b> – die Objekttexte übernehmen Schrift, Höhe, Farbe, fett/kursiv.</li>
+<li><b>Objekte:</b> „Objekt erzeugen“ erkennt Bögen, Kreise und Polylinien als Kanten; die Füllung folgt der Rundung.</li>
+<li><b>Architektur:</b> Fenster und Türen mit <b>Tiefe</b> (+ rechts / − links der Wandlinie, 0 = ohne) –
+es entstehen Rückseite und Laibungen. Türen mit <b>Türaufschlag</b> (links / rechts / doppelt / ohne):
+Viertelkreis und Türblatt in Fußbodenhöhe.</li>
+<li><b>Text – Lage ändern:</b> gedreht wird nur, solange die linke Maustaste gedrückt ist; beim Loslassen wird der Winkel abgefragt.</li>
+</ul>
 
 </section>
 
@@ -633,8 +683,10 @@ Im Reiter <b>Objekte</b> gibt es dasselbe für die <b>Objektart</b>, bei <b>Lini
 <h3>Punktfang</h3>
 <table class="tab">
   <tr><th>Einstellung</th><th>Wirkung</th></tr>
-  <tr><td><b>R</b></td><td>nur reale Punkte, mit größerem Fangradius</td></tr>
-  <tr><td><b>R+</b></td><td>reale Punkte, zusätzlich Linienschnitte und Gitterpunkte (10 m)</td></tr>
+  <tr><td><b>R</b></td><td>nur reale Punkte mit Punktnummer</td></tr>
+  <tr><td><b>R+</b></td><td>reale Punkte, zusätzlich <i>Linienmitte</i>, <i>Linienschnitt</i> und <i>Lotpunkt</i> (Fang schon beim
+  Darüberfahren, Kontextbox mit Punktart, Länge 2D und Richtung [gon]). Beim Linienzeichnen: Lot nur rechtwinklig zur getroffenen Linie,
+  Schnitt auch mit der Verlängerung der vorigen Linie.</td></tr>
   <tr><td><b>frei</b></td><td>die Klickposition</td></tr>
 </table>
 
@@ -675,6 +727,12 @@ ein durchgezogener roter Strahl senkrecht durch den Mittelpunkt, das Volumen hel
 </ul>
 
 <h3>Linien</h3>
+<p><b>Linienzugfang</b> (neben dem Punktfang) für Extrudieren, Schraffur zeichnen und Objekt über Linienzug:
+<b>L</b> = Linie für Linie entlang der vorhandenen Linien (Vorschlag der angehängten Linie am Cursor, hervorgehoben),
+<b>L+</b> = Punkte manuell wählen. Die gewählten Linien und Punkte bleiben hervorgehoben.</p>
+<p>Weitere Werkzeuge: <b>Polylinie</b>, <b>Radius ändern</b>, <b>Kreis 3P</b>, <b>Kreis M-R</b>, <b>Bogen A-E-R</b>,
+<b>Parallele</b> (auch Kreise/Bögen), <b>Ortho</b>, <b>Linie umkehren</b>, <b>Linienpunkt ändern</b> –
+siehe <a href="#neu">Neu in dieser Version</a>.</p>
 <p>Im Reiter <b>Linien</b> zuerst eine Linienart aus dem Katalog wählen (ID eingeben oder aus der Liste, mit Vorschau).</p>
 <table class="tab">
   <tr><th>Werkzeug</th><th>Bedienung</th></tr>
@@ -685,14 +743,10 @@ ein durchgezogener roter Strahl senkrecht durch den Mittelpunkt, das Volumen hel
   <b>Strg gedrückt (3D):</b> die Linie geht senkrecht nach oben/unten; nach dem Klick wird der Höhenunterschied abgefragt (Mausposition als Vorschlag).</td></tr>
   <tr><td><b>Linienart ändern</b></td><td>Linie anklicken – sie bekommt die oben gewählte Linienart.</td></tr>
   <tr><td><b>Linie löschen</b></td><td>Linie anklicken – sie wird gelöscht (die Punkte bleiben).</td></tr>
-  <tr><td><b>Linienzug extrudieren</b></td><td>Eine Linie eines (auch offenen) Linienzugs anklicken – der ganze Linienzug gleicher Linienart wird gewählt.
-  3D: Maus nach oben/unten bewegen (Vorschau), Klick übernimmt die Höhe als Vorschlag; 2D: direkt Abfrage des Höhenunterschieds.
-  Es entstehen neue Punkte, der obere Linienzug und senkrechte Kanten in derselben Linienart.</td></tr>
-  <tr><td><b>Linienzug manuell wählen</b></td><td>Für einzelne Linien statt des ganzen Linienzugs: Punkte <b>Punkt zu Punkt</b> anklicken.
-  Den <b>ersten Punkt erneut</b> anklicken = geschlossen, den <b>letzten Punkt erneut</b> anklicken = offen fertig (schon ab zwei Punkten, also eine Linie).
-  Danach wird wie bei „Linienzug extrudieren“ extrudiert. Linienart: die einer vorhandenen Verbindung zwischen den gewählten Punkten, sonst die oben gewählte.</td></tr>
+  <tr><td><b>Extrudieren</b></td><td>Linienzug mit dem <b>Linienzugfang</b> wählen (L: Linie für Linie, L+: Punkte manuell; auch Bögen und Kreise),
+  Rechtsklick = fertig. 3D: Maus nach oben/unten (Vorschau), mit <kbd>Strg</kbd> senkrecht, sonst waagerecht parallel versetzt; Klick übernimmt den Wert als Vorschlag.
+  Es entstehen neue Punkte, der versetzte Linienzug und Verbindungskanten in derselben Linienart.</td></tr>
 </table>
-<p>Parallele, Orthogonal, Verlängern und Stutzen sind vorbereitet, aber noch nicht umgesetzt.</p>
 
 <h3>Punkt ändern</h3>
 <p>Im Reiter <b>Punkte</b>: <b>Punkt ändern (Art/Ebene)</b> – Punkt anklicken, Punktart und Ebene wählen
@@ -1189,8 +1243,8 @@ c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></spa
 <p>
 Alle Konstruktions- und Messaktionen schreiben Zeilen in die Konsole. Solange ein Projekt geöffnet ist,
 wird die gesamte Konsolenausgabe zusätzlich in die Protokolldatei <b>[Projektname].log</b> geschrieben.
-Sie liegt im selben Ordner wie die Projektdatei (z. B. <span class="code">Fortnite.gpproj</span> →
-<span class="code">Fortnite.log</span>).
+Sie liegt im selben Ordner wie die Projektdatei (z. B. <span class="code">Beispielauftrag.gpproj</span> →
+<span class="code">Beispielauftrag.log</span>).
 </p>
 
 <ul>
@@ -1203,7 +1257,7 @@ Sie liegt im selben Ordner wie die Projektdatei (z. B. <span class="code">Fortni
 <p>Beispiel:</p>
 
 <div class="code">
-===== 2026-11-23 19:40:12  Projekt geöffnet: Fortnite.gpproj =====<br>
+===== 2026-11-23 19:40:12  Projekt geöffnet: Beispielauftrag.gpproj =====<br>
 [2026-11-23 19:41:03] [Konstruktion] Orthogonal: BLP-A=Pkt 1 (…), BLP-B=Pkt 2 (…), Länge=40.000, Abszisse=10.000, Ordinate=3.000, Z interpoliert=15.000<br>
 [2026-11-23 19:41:03] [Konstruktion] Punkt gespeichert: Nr=3, UUID=…, R=…, H=…, Z=15.000, Ebene=demo<br>
 [2026-11-23 19:41:03] [Konstruktion] Objekt{Garage} gespeichert: Art=Linienzug [L+], Ecken=4, Fläche 2D=100.000 m², Fläche 3D=100.000 m², …<br>
@@ -1240,7 +1294,27 @@ Der Export als DXF und als Punktdatei ist im Menü vorbereitet, aber noch nicht 
 <li>Vor dem Konstruieren die richtige aktuelle Ebene setzen.</li>
 <li>Regelmäßig speichern – aber bedenken, dass danach nichts mehr rückgängig gemacht werden kann.</li>
 <li>Für Höhenkontrollen die Konstruktion in der 3D-Ansicht ansehen.</li>
+<li><b>Strg in 3D:</b> In vielen Werkzeugen hat <kbd>Strg</kbd> in der 3D-Ansicht zusätzliche Funktionen – z. B. Linie senkrecht
+zeichnen, Punkt orthogonal nur in der Höhe verschieben, Parallele/Extrusion senkrecht statt waagerecht, Text aufrichten.
+Einfach im Werkzeug ausprobieren, die Eingabezeile zeigt die Möglichkeiten.</li>
 </ul>
+
+<h3>Tastenbelegung</h3>
+<table class="tab">
+  <tr><th>Taste / Maus</th><th>Wirkung</th></tr>
+  <tr><td><kbd>E</kbd></td><td>Gesamtausschnitt</td></tr>
+  <tr><td><kbd>G</kbd></td><td>Gitter ein / aus</td></tr>
+  <tr><td><kbd>+</kbd> / <kbd>-</kbd> (auch Ziffernblock)</td><td>hinein- / herauszoomen</td></tr>
+  <tr><td><kbd>ESC</kbd></td><td>aktuelles Werkzeug beenden</td></tr>
+  <tr><td><kbd>Strg</kbd>+<kbd>Z</kbd> / <kbd>Strg</kbd>+<kbd>Y</kbd></td><td>Rückgängig / Wiederholen</td></tr>
+  <tr><td><kbd>Strg</kbd> halten</td><td>2D: Richtung in 45°-Schritten; 3D: senkrecht (Linie, Parallele, Extrusion, Kreis, Text aufrichten)</td></tr>
+  <tr><td><kbd>Umschalt</kbd> halten</td><td>Text verschieben: Höhe senkrecht ändern</td></tr>
+  <tr><td><kbd>Enter</kbd></td><td>Vorschlag in einer Maßabfrage übernehmen</td></tr>
+  <tr><td>Rechte Maustaste halten</td><td>Grafik schieben</td></tr>
+  <tr><td>Rechtsklick (ohne Ziehen)</td><td>Vorgang abschließen bzw. Kontextmenü (Polylinie, Schraffur setzen, Umring ändern, Linienzug fertig); in Ortho / Linienpunkt ändern / Linie umkehren nur den aktuellen Vorgang beenden</td></tr>
+  <tr><td>Mausrad</td><td>Zoomen; in 3D gedrückt halten = Kamera drehen</td></tr>
+  <tr><td>Linke Maustaste halten (Text drehen)</td><td>Text um den Schwerpunkt drehen, Loslassen = Winkel abfragen</td></tr>
+</table>
 
 </section>
 
